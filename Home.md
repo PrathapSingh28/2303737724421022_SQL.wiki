@@ -175,7 +175,64 @@ INSERT INTO branch VALUES(3,"Mumbai","XYZ Road");
 INSERT INTO branch VALUES(4,"Hydrabad","32 10th Street");
 ![Screenshot (293)](https://github.com/user-attachments/assets/a5e2ace2-c7e6-458a-8f56-a80ee4d6db96)
 
-40)
+40)SELECT department, COUNT(*) AS employee_count
+FROM employees
+WHERE salary > 60000
+GROUP BY department
+![Screenshot (314)](https://github.com/user-attachments/assets/2b98a4b8-7469-4ade-97ea-c620b995053b)
+
+41)UPDATE employees SET salary = salary * 1.10 WHERE department = 'Sales';
+![Screenshot (315)](https://github.com/user-attachments/assets/f64133aa-1572-4ef1-9501-4a082d1374a9)
+
+42)SELECT e1.first_name AS Employee1, e2.first_name AS Employee2, e1.department
+FROM employees e1
+JOIN employees e2 ON e1.department = e2.department AND e1.id <> e2.id;
+![Screenshot (316)](https://github.com/user-attachments/assets/ef6af694-d5a8-4151-b9a3-119104a1d2bb)
+
+43)SELECT e1.first_name AS Employee1, e2.first_name AS Employee2, e1.department
+FROM employees e1
+JOIN employees e2 ON e1.department = e2.department AND e1.id <> e2.id;
+![Screenshot (317)](https://github.com/user-attachments/assets/447c8d9a-cf6f-4606-abc4-45e7192bbf28)
+
+44)SELECT * FROM employees 
+WHERE salary > (SELECT salary FROM employees WHERE first_name = 'Alice' AND last_name = 'Smith');
+![Screenshot (318)](https://github.com/user-attachments/assets/0eedf42e-4a39-43dd-8a9f-fa792a224f61)
+
+45)SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department
+HAVING COUNT(*) > 1;
+![Screenshot (319)](https://github.com/user-attachments/assets/720fdbd9-4c67-4a21-a564-6b7ea522efae)
+
+46)SELECT 
+    id, 
+    first_name, 
+    last_name, 
+    salary,
+    SUM(salary) OVER (ORDER BY id) AS running_total
+FROM employees;
+![Screenshot (320)](https://github.com/user-attachments/assets/01c16920-520b-429d-822c-649b4f7d8efc)
+
+47)SELECT 
+    e1.first_name AS Employee1,
+    e2.first_name AS Employee2
+FROM employees e1
+CROSS JOIN employees e2
+WHERE e1.id < e2.id;
+![Screenshot (321)](https://github.com/user-attachments/assets/b8cc712a-0884-4b81-8c81-072a774c88aa)
+
+48)SELECT 
+    first_name,
+    last_name,
+    salary,
+    CASE 
+        WHEN salary < 60000 THEN 'Low'
+        WHEN salary BETWEEN 60000 AND 80000 THEN 'Medium'
+        ELSE 'High'
+    END AS salary_category
+FROM employees;
+![Screenshot (322)](https://github.com/user-attachments/assets/0d2e28d1-d169-42b1-ba1e-8f65e4021c44)
+
 
 
 
